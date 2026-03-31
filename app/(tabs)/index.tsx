@@ -1,10 +1,12 @@
 import { AppButton } from "@/components/ui/AppButton";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { spacing } from "@/theme";
+import { useRouter } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
   const { colors, isDark } = useAppTheme();
+  const router = useRouter();
 
   return (
     <View
@@ -48,7 +50,10 @@ export default function HomeScreen() {
         Current theme: {isDark ? "Dark" : "Light"}
       </Text>
 
-      <AppButton title="Create your first project" />
+      <AppButton
+        title="Go to Sign In"
+        onPress={() => router.push("/sign-in")}
+      />
     </View>
   );
 }
