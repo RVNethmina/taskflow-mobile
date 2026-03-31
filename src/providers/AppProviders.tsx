@@ -14,10 +14,12 @@ export function AppProviders({ children }: PropsWithChildren) {
             retry: 0,
           },
         },
-      }),
+      })
   );
 
   return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <QueryClientProvider client={queryClient}>
+      {children}
+    </QueryClientProvider>
   );
 }

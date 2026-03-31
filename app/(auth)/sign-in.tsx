@@ -17,12 +17,14 @@ import {
   signInSchema,
   type SignInFormValues,
 } from "@/features/auth/signInSchema";
+import { useAuthStore } from "@/features/auth/useAuthStore";
 import { useAppTheme } from "@/hooks/useAppTheme";
 import { spacing } from "@/theme";
 
 export default function SignInScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const signIn = useAuthStore((state) => state.signIn);
 
   const {
     control,
@@ -37,7 +39,8 @@ export default function SignInScreen() {
   });
 
   const onSubmit = async (values: SignInFormValues) => {
-    Alert.alert("Form submitted", JSON.stringify(values, null, 2));
+    await signIn(values.email);
+    Alert.alert("Signed in", `Welcome back, ${values.email}`);
     router.replace("/");
   };
 

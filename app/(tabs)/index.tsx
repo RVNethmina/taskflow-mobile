@@ -51,8 +51,8 @@ export default function HomeScreen() {
       </Text>
 
       <AppButton
-        title="Go to Sign In"
-        onPress={() => router.push("/sign-in")}
+        title="Open Projects"
+        onPress={() => router.push("/projects")}
       />
     </View>
   );
