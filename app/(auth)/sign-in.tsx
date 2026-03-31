@@ -41,7 +41,7 @@ export default function SignInScreen() {
   const onSubmit = async (values: SignInFormValues) => {
     await signIn(values.email);
     Alert.alert("Signed in", `Welcome back, ${values.email}`);
-    router.replace("/");
+    router.replace("/(tabs)");
   };
 
   return (
