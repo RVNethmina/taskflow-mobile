@@ -1,3 +1,4 @@
+import { colors, spacing } from "@/theme";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
@@ -6,7 +7,7 @@ export default function HomeScreen() {
       <Text style={styles.eyebrow}>TaskFlow Mobile</Text>
       <Text style={styles.title}>Build tasks. Ship fast.</Text>
       <Text style={styles.subtitle}>
-        This is the first screen of our production-ready mobile app.
+        This is the foundation of our production-ready mobile app.
       </Text>
 
       <Pressable style={styles.button}>
@@ -19,32 +20,38 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
+    backgroundColor: colors.background,
+    padding: spacing.lg,
     justifyContent: "center",
   },
   eyebrow: {
+    color: colors.primary,
     fontSize: 14,
-    marginBottom: 8,
+    marginBottom: spacing.sm,
+    fontWeight: "600",
   },
   title: {
+    color: colors.text,
     fontSize: 32,
     fontWeight: "700",
-    marginBottom: 12,
+    marginBottom: spacing.sm,
   },
   subtitle: {
+    color: colors.textMuted,
     fontSize: 16,
     lineHeight: 24,
-    marginBottom: 24,
+    marginBottom: spacing.lg,
   },
   button: {
+    backgroundColor: colors.primary,
     paddingVertical: 14,
     paddingHorizontal: 18,
     borderRadius: 14,
     alignItems: "center",
-    borderWidth: 1,
   },
   buttonText: {
+    color: "#081120",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "700",
   },
 });

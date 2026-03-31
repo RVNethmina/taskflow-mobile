@@ -1,10 +1,11 @@
+import { colors, spacing } from "@/theme";
 import { StyleSheet, Text, View } from "react-native";
 
 export default function ProjectsScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Projects</Text>
-      <Text style={styles.text}>Your project list will appear here.</Text>
+      <Text style={styles.subtitle}>Your project list will appear here.</Text>
     </View>
   );
 }
@@ -12,16 +13,18 @@ export default function ProjectsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
+    backgroundColor: colors.background,
+    padding: spacing.lg,
     justifyContent: "center",
   },
   title: {
+    color: colors.text,
     fontSize: 28,
     fontWeight: "700",
-    marginBottom: 12,
+    marginBottom: spacing.sm,
   },
-  text: {
+  subtitle: {
+    color: colors.textMuted,
     fontSize: 16,
-    lineHeight: 24,
   },
 });
