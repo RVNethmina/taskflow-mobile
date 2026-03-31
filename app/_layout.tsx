@@ -29,7 +29,10 @@ export default function RootLayout() {
     <AppProviders>
       <Stack screenOptions={{ headerShown: false }}>
         {isAuthenticated ? (
-          <Stack.Screen name="(tabs)" />
+          <>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="project/[id]" />
+          </>
         ) : (
           <Stack.Screen name="(auth)" />
         )}
